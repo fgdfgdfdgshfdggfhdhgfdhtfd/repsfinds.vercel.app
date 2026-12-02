@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        // Redirect istantaneo in modalità WebApp/PWA (prima del rendering grafico)
+        if (window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches ||
+            window.navigator.standalone === true) {
+            window.location.replace("https://sarafinds.netlify.app/?ref=vercel");
+        }
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Download the App | Sara Finds</title>
+
+    <meta name="description" content="Install the Sara Finds app on iOS and Android in a few taps. The best spreadsheet and finds for Mulebuy, CNFans, Hoobuy and Oopbuy.">
+    <meta name="keywords" content="best finds, best spreadsheet, Litbuy, Hipobuy, Kakobuy, Mulebuy, CNFans, Hoobuy, Oopbuy, agent links, sara finds app, download app">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://sarafinds.vercel.app/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sarafinds.vercel.app/">
+    <meta property="og:title" content="Download the App | Sara Finds">
+    <meta property="og:description" content="Install the Sara Finds app on iOS and Android in a few taps. The ultimate spreadsheet for Mulebuy, CNFans, Oopbuy &amp; Litbuy.">
+    <meta property="og:image" content="https://sarafinds.vercel.app/og-image.png">
+    <meta property="og:site_name" content="Sara Finds">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sarafinds.vercel.app/">
+    <meta name="twitter:title" content="Download the App | Sara Finds">
+    <meta name="twitter:description" content="Install the Sara Finds app on iOS and Android in a few taps. The ultimate spreadsheet for Mulebuy, CNFans, Oopbuy &amp; Litbuy.">
+    <meta name="twitter:image" content="https://sarafinds.vercel.app/og-image.png">
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="prefetch" href="https://sarafinds.netlify.app/">
+
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
+
+    <!-- Tailwind precompilato (src/input.css -> output.css). Cambi il CSS? Cambia anche ?v=N. -->
+    <link rel="stylesheet" href="output.css?v=2">
+
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sara Finds">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f0b429">
+
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+    <link rel="shortcut icon" href="/icon-48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+    <meta name="msapplication-TileColor" content="#110c08">
+    <meta name="msapplication-TileImage" content="/icon-192.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <link rel="manifest" href="/site.webmanifest.json">
+
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg-body:      #271c12;
+            --bg-card:      #2f2216;
+            --border-color: #3a2c1f;
+            --accent-cyan:  #d9820b;
+            --accent-cyan2: #f0b429;
+            --hbtn-h:       36px;
+            --hbtn-fs:      11px;
+            --hbtn-px:      14px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #1f160e;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            padding-top: 108px;
+            padding-bottom: 70px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        @media (min-width: 1024px) {
+            body { padding-top: 168px; padding-bottom: 80px; }
+        }
+
+        /* =====================================================
+           LANGUAGE TOGGLE BUTTON (header)
+        ===================================================== */
+        .lang-btn {
+            display: flex; align-items: center; gap: 4px;
+            padding: 5px 10px; border-radius: 6px;
+            font-size: 10px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            transition: all 0.2s ease; cursor: pointer;
+            border: none; font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+        .lang-btn.active {
+            background: linear-gradient(135deg, #d9820b, #b4630a);
+            color: white;
+            box-shadow: 0 0 10px rgba(217,130,11,0.3);
+        }
+        .lang-btn.inactive {
+            background: transparent;
+            color: rgba(255,255,255,0.4);
+        }
+        .lang-btn.inactive:hover { color: white; background: rgba(255,255,255,0.05); }
+
+        @media (max-width: 1023px) {
+            .lang-btn { padding: 4px 8px; font-size: 9px; }
+        }
+
+        /* =====================================================
+           MOBILE BOTTOM NAVIGATION BAR
+        ===================================================== */
+        #mobile-bottom-nav {
+            display: none;
+            position: fixed; bottom: 0; left: 0; right: 0;
+            height: 64px;
+            background: rgba(25, 18, 12, 0.97);
+            border-top: 1px solid #3a2c1f;
+            z-index: 900;
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            align-items: center; justify-content: space-around;
+            padding: 0 6px;
+            box-shadow: 0 -4px 30px rgba(0,0,0,0.6);
+            contain: layout style;
+        }
+        @media (max-width: 1023px) { #mobile-bottom-nav { display: flex; } }
+
+        .mob-nav-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 3px; flex: 1; height: 100%; padding: 6px 4px; border-radius: 12px;
+            color: rgba(255,255,255,0.42); font-size: 9.5px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer;
+            transition: color 0.22s ease; background: none; border: none;
+            font-family: 'Inter', sans-serif; text-decoration: none; position: relative;
+        }
+        .mob-nav-item i { font-size: 18px; line-height: 1; transition: filter 0.22s ease; }
+        .mob-nav-item:hover, .mob-nav-item.active { color: #f0b429; }
+        .mob-nav-item:hover i, .mob-nav-item.active i { filter: drop-shadow(0 0 8px rgba(240,180,41,0.7)); }
+        .mob-nav-item.mob-telegram { color: rgba(255,255,255,0.42); }
+        .mob-nav-item.mob-telegram:hover { color: #f0b429; }
+        .mob-nav-item.mob-support  { color: rgba(255,255,255,0.42); }
+        .mob-nav-item.mob-support:hover  { color: #f0b429; }
+
+        /* =====================================================
+           TOOLS POPUP
+        ===================================================== */
+        #tools-popup {
+            position: fixed; bottom: 68px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: calc(100% - 24px); max-width: 360px;
+            background: #231a10; border: 1px solid rgba(217,130,11,0.35);
+            border-radius: 22px; padding: 18px 16px; z-index: 9999;
+            box-shadow: 0 -8px 40px rgba(0,0,0,0.7), 0 0 30px rgba(217,130,11,0.12);
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            display: block; overflow: hidden;
+        }
+        #tools-popup::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, #d9820b, #f0b429, transparent);
+            background-size: 200% auto; animation: toolsShimmer 2s linear infinite;
+            border-radius: 22px 22px 0 0;
+        }
+        @keyframes toolsShimmer { 0%{background-position:0% center;}100%{background-position:200% center;} }
+        #tools-popup.open { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+
+        .tools-popup-title {
+            font-size: 10px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.18em; color: rgba(255,255,255,0.3);
+            margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+        }
+        .tools-popup-title::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.07); }
+
+        .tools-popup-item {
+            display: flex; align-items: center; gap: 14px; padding: 13px 16px;
+            border-radius: 14px; margin-bottom: 8px;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.75); font-size: 13px; font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+        .tools-popup-item:last-child { margin-bottom: 0; }
+        .tools-popup-item:hover { background: rgba(217,130,11,0.1); border-color: rgba(217,130,11,0.3); color: white; transform: translateX(3px); }
+        .tools-popup-item.active-tool { background: rgba(217,130,11,0.12); border-color: rgba(217,130,11,0.4); color: #f0b429; }
+        .tools-popup-item-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: rgba(217,130,11,0.12); border: 1px solid rgba(217,130,11,0.25);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 15px; color: #f0b429;
+        }
+        .tools-popup-item-text { display: flex; flex-direction: column; gap: 2px; }
+        .tools-popup-item-label { font-size: 13px; font-weight: 800; color: white; }
+        .tools-popup-item-sub   { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.35); }
+        #tools-popup-overlay { display: none; position: fixed; inset: 0; z-index: 9998; background: transparent; }
+        #tools-popup-overlay.open { display: block; }
+
+        /* =====================================================
+           TELEGRAM POPUP
+        ===================================================== */
+        #telegram-popup-overlay {
+            display: none; position: fixed; inset: 0; z-index: 9998; background: transparent;
+        }
+        #telegram-popup-overlay.open { display: block; }
+
+        #telegram-popup {
+            position: fixed; bottom: 68px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: calc(100% - 24px); max-width: 360px;
+            background: #231a10; border: 1px solid rgba(217,130,11,0.35);
+            border-radius: 22px; padding: 18px 16px; z-index: 9999;
+            box-shadow: 0 -8px 40px rgba(0,0,0,0.7), 0 0 30px rgba(217,130,11,0.12);
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            display: block; overflow: hidden;
+        }
+        #telegram-popup::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, #d9820b, #f0b429, transparent);
+            background-size: 200% auto; animation: toolsShimmer 2s linear infinite;
+            border-radius: 22px 22px 0 0;
+        }
+        #telegram-popup.open { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+
+        /* =====================================================
+           TOP BAR
+        ===================================================== */
+        .top-bar { background-color: #312417; border-bottom: 1px solid #3a2c1f; }
+
+        /* =====================================================
+           HEADER BUTTON — ANIMATED GRADIENT
+        ===================================================== */
+        .btn-led-menu {
+            position: relative;
+            background: linear-gradient(90deg, #d9820b, #b4630a, #d9820b);
+            background-size: 200% auto; color: white; font-weight: 900;
+            border-radius: 10px; border: none; cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 14px rgba(217,130,11,0.35);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            animation: menuGradientMove 3s linear infinite;
+            height: 40px; padding: 0 24px; white-space: nowrap; flex-shrink: 0;
+        }
+        .btn-led-menu:hover { transform: scale(1.03); box-shadow: 0 0 22px rgba(217,130,11,0.6); }
+        .btn-led-menu:active { transform: scale(0.97); }
+        @keyframes menuGradientMove { 0%{background-position:0% center;}100%{background-position:200% center;} }
+
+        /* =====================================================
+           SOCIAL BUTTON
+        ===================================================== */
+        .telegram-ultra-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 5px 13px; font-size: 11px; font-weight: bold;
+            color: white; text-decoration: none; border-radius: 8px;
+            background: #0088cc; position: relative; overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), background 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,136,204,0.3); cursor: pointer; z-index: 1;
+        }
+        .telegram-ultra-btn::before { content:""; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent); transition:left 0.6s; }
+        .telegram-ultra-btn:hover::before { left:100%; }
+        .telegram-ultra-btn:hover { transform:translateY(-3px) scale(1.05); background:#0099e5; box-shadow:0 8px 25px rgba(0,136,204,0.5); }
+        .telegram-ultra-btn:active { transform:scale(0.95); }
+
+        /* =====================================================
+           AUTH BUTTONS
+        ===================================================== */
+        .hbtn-auth {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: var(--hbtn-h); padding: 0 var(--hbtn-px); border-radius: 10px;
+            font-size: var(--hbtn-fs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            white-space: nowrap; font-family: 'Inter', sans-serif; border: none; outline: none; flex-shrink: 0;
+        }
+        .hbtn-auth i { font-size: 10px; flex-shrink: 0; }
+        .hbtn-login { background: transparent; border: 1.5px solid rgba(217,130,11,0.35) !important; color: rgba(255,255,255,0.7); }
+        .hbtn-login:hover { border-color: #d9820b !important; color: white; background: rgba(217,130,11,0.08); }
+        .hbtn-signup { background: linear-gradient(135deg, #d9820b, #b4630a); color: white; box-shadow: 0 0 12px rgba(217,130,11,0.25); }
+        .hbtn-signup:hover { transform: scale(1.03); box-shadow: 0 0 20px rgba(217,130,11,0.5); }
+
+        .hbtn-label-text { display: inline; }
+        .hbtn-micro-label {
+            display: none; font-size: 6.5px; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 0.4px; opacity: 0.85; line-height: 1; margin-top: 1px; white-space: nowrap;
+        }
+
+        .hbtn-subtle {
+            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            height: var(--hbtn-h); padding: 0 10px; border-radius: 10px;
+            background: transparent; border: 1.5px solid rgba(255,255,255,0.1) !important;
+            color: rgba(255,255,255,0.55); font-size: 10px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+            white-space: nowrap; font-family: 'Inter', sans-serif; outline: none; flex-shrink: 0;
+        }
+        .hbtn-subtle:hover { border-color: rgba(217,130,11,0.4) !important; color: white; background: rgba(217,130,11,0.06); }
+        .hbtn-subtle i { font-size: 9px; }
+
+        .desktop-lang-curr-left { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+        .desktop-logo-center {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            pointer-events: none; min-width: 200px; text-align: center;
+        }
+
+        .desktop-header-row1 {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; position: relative; min-height: 50px;
+        }
+        .desktop-header-left { display: flex; align-items: center; gap: 8px; flex-shrink: 0; z-index: 2; }
+        .desktop-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; z-index: 2; }
+
+        /* =====================================================
+           MOBILE / TABLET HEADER
+        ===================================================== */
+        @media (max-width: 1023px) {
+            .hbtn-auth { flex-direction: column !important; height: auto !important; padding: 5px 10px !important; gap: 1px !important; min-width: 36px; }
+            .hbtn-auth i { font-size: 13px !important; }
+            .hbtn-label-text { display: none !important; }
+            .hbtn-micro-label { display: block !important; }
+            .hbtn-subtle { flex-direction: column !important; height: auto !important; padding: 5px 8px !important; gap: 1px !important; font-size: 9px !important; min-width: 34px; }
+            .hbtn-subtle i { font-size: 10px !important; }
+            .mobile-header-row1 { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 6px; position: relative; gap: 6px; }
+            .mobile-header-left { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; min-width: 0; }
+            .mobile-header-center { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; overflow: visible; }
+            .mobile-header-right { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
+        }
+        @media (max-width: 480px) {
+            .hbtn-auth { padding: 4px 8px !important; min-width: 30px !important; }
+            .hbtn-subtle { padding: 4px 6px !important; min-width: 28px !important; }
+        }
+        @media (max-width: 360px) { .mobile-header-left .hbtn-subtle { display: none !important; } }
+
+        /* =====================================================
+           ANIMATIONS & MISC
+        ===================================================== */
+        @keyframes authShimmer { 0%{background-position:0% center;}100%{background-position:200% center;} }
+        @keyframes dropFadeIn  { from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);} }
+
+        .gf-dropdown-menu {
+            position: fixed; background: #18120c; border: 1px solid rgba(217,130,11,0.25);
+            border-radius: 12px; padding: 6px; min-width: 155px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9); z-index: 9999; display: none;
+        }
+        .gf-dropdown-menu.open { display: block; animation: dropFadeIn 0.15s ease; }
+        .gf-dropdown-item {
+            display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 8px;
+            font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.65); cursor: pointer;
+            transition: background 0.15s, color 0.15s; text-transform: uppercase;
+        }
+        .gf-dropdown-item:hover { background: rgba(217,130,11,0.1); color: white; }
+        .gf-dropdown-item .flag { font-size: 16px; }
+
+        /* AUTH MODALS */
+        .auth-modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(10px);
+            z-index: 99999; display: flex; align-items: center; justify-content: center;
+            padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .auth-modal-overlay.open { opacity: 1; pointer-events: all; }
+        .auth-modal-box {
+            background: #18120c; border: 1px solid rgba(217,130,11,0.35); border-radius: 28px;
+            padding: 36px 30px; width: 100%; max-width: 380px; position: relative;
+            box-shadow: 0 0 50px rgba(217,130,11,0.15), 0 25px 60px rgba(0,0,0,0.8);
+            transform: scale(0.93); transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); overflow: hidden;
+        }
+        .auth-modal-overlay.open .auth-modal-box { transform: scale(1); }
+        .auth-modal-box::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background:linear-gradient(90deg,transparent,#d9820b,#f0b429,transparent);
+            background-size:200% auto; animation:authShimmer 2s linear infinite; border-radius:28px 28px 0 0;
+        }
+        .auth-input {
+            width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+            border-radius:14px; padding:13px 16px; color:white; font-size:14px;
+            font-family:'Inter',sans-serif; outline:none; transition:border-color 0.2s,box-shadow 0.2s; margin-bottom:12px;
+        }
+        .auth-input:focus { border-color:#d9820b; box-shadow:0 0 0 3px rgba(217,130,11,0.12); }
+        .auth-input::placeholder { color:rgba(255,255,255,0.28); }
+        .auth-submit-btn {
+            width:100%; padding:14px; border-radius:14px;
+            background:linear-gradient(135deg,#d9820b,#b4630a); color:white; font-weight:900; font-size:14px;
+            text-transform:uppercase; letter-spacing:1px; border:none; cursor:pointer;
+            transition:transform 0.2s,box-shadow 0.2s; box-shadow:0 4px 20px rgba(217,130,11,0.35); margin-top:4px;
+        }
+        .auth-submit-btn:hover { transform:translateY(-1px); box-shadow:0 6px 25px rgba(217,130,11,0.55); }
+        @media (max-width:480px) { .auth-modal-box { max-width:290px !important; padding:16px !important; } }
+
+        /* MOBILE SHEETS */
+        .mobile-bottom-sheet { position:fixed; inset:0; z-index:99990; pointer-events:none; opacity:0; transition:opacity 0.25s ease; }
+        .mobile-bottom-sheet.open { pointer-events:all; opacity:1; }
+        .mobile-sheet-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); }
+        .mobile-sheet-box { position:absolute; bottom:0; left:0; right:0; background:#18120c; border:1px solid rgba(217,130,11,0.2); border-radius:24px 24px 0 0; padding:20px 20px 50px; transform:translateY(100%); transition:transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .mobile-bottom-sheet.open .mobile-sheet-box { transform:translateY(0); }
+        .mobile-sheet-item { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:12px; font-size:14px; font-weight:700; color:rgba(255,255,255,0.75); cursor:pointer; transition:background 0.15s,color 0.15s; }
+        .mobile-sheet-item:hover { background:rgba(217,130,11,0.1); color:white; }
+        .mobile-sheet-item .flag { font-size:22px; }
+
+        .noise-overlay { position:fixed; inset:0; z-index:-2; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); opacity:0.05; pointer-events:none; }
+        .scrollbar-hide::-webkit-scrollbar { display:none; }
+        .scrollbar-hide { -ms-overflow-style:none; scrollbar-width:none; }
+
+        </style>
+    
+    <style id="gf-portal-css">
+        /* Spazio sotto l'header (con barra promo + top bar) un po' ridotto */
+        body { padding-top: calc(100px + var(--gf-sat, 0px)); }
+        @media (min-width: 1024px) { body { padding-top: calc(152px + var(--gf-sat, 0px)); padding-bottom: 12px; } }
+
+        /* Desktop: box iOS / Android un po' piu' in basso e un po' piu' grandi */
+        @media (min-width: 1024px) {
+            .selector-grid { margin-top: 2.5rem; gap: 3rem; width: 96%; max-width: 1000px; }
+            .selector-grid .device-card { padding: 3.2rem 2.5rem; }
+            .selector-grid .device-card .icon-3d { font-size: 5rem; margin-bottom: 1.4rem; }
+            .selector-grid .device-card h3 { font-size: 2.1rem; }
+            .selector-grid .device-card .device-subtitle { font-size: .85rem; margin-bottom: 2rem; }
+            .selector-grid .device-card .install-btn { padding: 1.25rem; font-size: 1.05rem; }
+        }
+
+        /* Menu: "Download The App" con lo stesso colore delle altre voci */
+        .gm-item.is-current .gm-label { color: #e0d6cc; text-shadow: none; }
+        .gm-item.is-current .gm-num { color: rgba(183,166,149,0.55); }
+        .gm-item.is-current:hover .gm-label, .gm-item.is-current:focus-visible .gm-label { color: #fff; text-shadow: 0 0 34px rgba(240,180,41,0.55); }
+        .gm-item.is-current:hover .gm-num, .gm-item.is-current:focus-visible .gm-num { color: #f0b429; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in-up { animation: slideUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+        .device-card {
+            position: relative; cursor: pointer; text-align: center; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 2.3rem 2rem; border-radius: 40px;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.4);
+            transition: border-color .5s, box-shadow .5s, transform .5s cubic-bezier(0.23,1,0.32,1);
+        }
+        .device-card.ios     { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); }
+        .device-card.android { background: rgba(240,180,41,0.04);  border: 1px solid rgba(240,180,41,0.25); }
+        .device-card.ios:hover     { border-color: #f0b429; box-shadow: 0 0 40px -10px rgba(240,180,41,0.3); transform: translateY(-4px); }
+        .device-card.android:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 0 30px -10px rgba(255,255,255,0.15); transform: translateY(-4px); }
+        .device-card .icon-3d { font-size: 4rem; margin-bottom: 1.1rem; transition: all .5s cubic-bezier(0.23,1,0.32,1); }
+        .icon-apple-3d   { color: #fff;     filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+        .icon-android-3d { color: #f8d989;  filter: drop-shadow(0 0 15px rgba(240,180,41,0.3)); }
+        .device-card.ios:hover .icon-3d     { transform: scale(1.05) rotate(-3deg); color: #f0b429; }
+        .device-card.android:hover .icon-3d { transform: scale(1.05) rotate(3deg);  color: #fff; }
+        .device-subtitle { font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 1.6rem; opacity: .7; }
+        .device-card.ios .device-subtitle     { color: #fff; }
+        .device-card.android .device-subtitle { color: #f8d989; opacity: 1; }
+        .install-btn {
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px;
+            padding: 1rem; border-radius: 18px; font-size: .95rem; font-weight: 900; text-transform: uppercase;
+            border: 1px solid transparent; cursor: pointer; transition: filter .3s, box-shadow .3s, transform .2s;
+        }
+        .install-btn:hover  { filter: brightness(1.06); }
+        .install-btn:active { transform: scale(.98); }
+        .device-card.ios .install-btn     { background: #fff; color: #000; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .device-card.android .install-btn { background: #f8d989; color: #000; box-shadow: 0 10px 25px rgba(240,180,41,0.25); }
+        .selector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; width: 90%; }
+        .view-step { display: none; width: 100%; }
+        .view-step.active { display: flex; animation: slideUp .6s ease-out forwards; }
+        @media (max-width: 768px) {
+            .selector-grid { grid-template-columns: 1fr; gap: 1.5rem; width: 100%; }
+            .device-card { padding: 2rem 1.5rem; border-radius: 32px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .fade-in-up, .view-step.active { animation: none; opacity: 1; } }
+    </style>
+    <style id="gf-ios-input-zoom">
+        @supports (-webkit-touch-callout: none) { input, select, textarea { font-size: 16px !important; } }
+    </style>
+</head>
+
+<body class="bg-[#1f160e]">
+
+<!-- ============================================================
+     FIXED HEADER — DESKTOP (lg+)
+============================================================ -->
+<div id="promo-marquee" class="fixed top-0 left-0 w-full z-50" aria-hidden="true">
+    <div class="promo-marquee-track">
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+        <span class="promo-marquee-item">| CODE "GLOBAL30" ON SHIPPING FOR FREE COUPONS |</span>
+    </div>
+</div>
+<div class="fixed top-[28px] left-0 w-full z-40 shadow-2xl flex-col hidden lg:flex" id="desktop-header">
+
+    <!-- TOP BAR -->
+    <div class="top-bar py-1.5 px-4 md:px-8 bg-[#1f160e] w-full">
+        <div class="max-w-[1400px] mx-auto flex justify-center items-center">
+            <div class="flex items-center gap-4 text-center">
+                <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Can't find what you want? ASK HERE ➥</span>
+                <a href="https://t.me/matteee21" class="telegram-ultra-btn">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>TELEGRAM</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="bg-[#271c12] border-b border-gray-800 -mt-px relative z-40">
+        <div class="max-w-[1400px] mx-auto px-3 lg:px-8 pt-3 pb-2">
+
+            <div class="desktop-header-row1">
+
+                <!-- LEFT GROUP: Menu + Language Toggle -->
+                <div class="desktop-header-left" id="desktop-header-left-lc">
+                    <!-- Menu button -->
+                    <button id="menu-open-desktop" type="button"
+                        class="btn-led-menu active:scale-95"
+                        aria-label="Open menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                        <span class="text-[11px] font-black uppercase tracking-wider hidden xl:inline">Menu</span>
+                    </button>
+                </div>
+
+                <!-- CENTER: Logo — absolutely centered -->
+                <div class="desktop-logo-center">
+                    <a href="https://sarafinds.netlify.app/" style="position:relative;z-index:3;text-decoration:none;"
+                        class="text-[clamp(1.7rem,4vw,3rem)] lg:text-5xl font-black italic tracking-tighter leading-none text-white whitespace-nowrap select-none hover:opacity-90 transition-opacity">
+                        SARA<span class="text-cyan-400 drop-shadow-[0_0_15px_rgba(217,130,11,0.4)]">FINDS</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+</div>
+
+<!-- ============================================================
+     FIXED HEADER — MOBILE / TABLET (< lg)
+============================================================ -->
+<div class="fixed top-[28px] left-0 w-full z-40 shadow-2xl flex flex-col lg:hidden" id="mobile-header">
+    <header class="bg-[#271c12] border-b border-gray-800">
+        <div class="max-w-[1400px] mx-auto px-4 py-2">
+            <!-- Griglia a tre colonne per garantire il perfetto centraggio del logo -->
+            <div class="mobile-header-row1">
+
+                <!-- CENTER: Logo perfettamente centrato -->
+                <div class="mobile-header-center">
+                    <a href="https://sarafinds.netlify.app/" class="no-underline block text-center">
+                        <span class="text-[clamp(1.25rem,7vw,1.85rem)] font-black italic tracking-tighter leading-none text-white select-none whitespace-nowrap hover:opacity-90 transition-opacity">
+                            SARA<span class="text-cyan-400 drop-shadow-[0_0_10px_rgba(217,130,11,0.3)]">FINDS</span>
+                        </span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+</div>
+
+<!-- ===================== FULL SCREEN MENU ===================== -->
+<div id="full-menu" class="fixed inset-0 z-50 invisible opacity-0" role="dialog" aria-modal="true" aria-label="Menu" data-active="-1" tabindex="-1">
+    <div class="gm-bg" aria-hidden="true">
+        <span class="gm-ring gm-ring-a"></span>
+        <span class="gm-ring gm-ring-b"></span>
+        <span class="gm-ring gm-ring-c"></span>
+        <span class="gm-ghost">
+            <i class="fa-solid fa-house i0"></i>
+            <i class="fa-solid fa-link i1"></i>
+            <i class="fa-solid fa-ruler-combined i2"></i>
+            <i class="fa-solid fa-bag-shopping i3"></i>
+            <i class="fa-solid fa-cloud-arrow-down i4"></i>
+        </span>
+    </div>
+
+    <header class="gm-top">
+        <h2 class="gm-kicker" id="menu-title-label">Menù</h2>
+        <div class="gm-brand">
+            <img src="/icon-48.png" width="32" height="32" alt="" decoding="async">
+            <span class="gm-brand-txt">SARA<b>FINDS</b></span>
+        </div>
+        <button id="menu-close" class="gm-close" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </header>
+
+    <main class="gm-stage">
+        <div class="gm-stage-in">
+            <nav class="gm-nav" aria-label="Main">
+                <a href="https://sarafinds.netlify.app/" class="menu-link gm-item gm-reveal" style="--i:0">
+                    <span class="gm-num">01</span>
+                    <span class="gm-label" id="menu-home-label">Home Page</span>
+                    <span class="gm-line"></span>
+                </a>
+                <a href="https://sarafinds.netlify.app/link-converter.html" class="menu-link gm-item gm-reveal" style="--i:1">
+                    <span class="gm-num">02</span>
+                    <span class="gm-label" id="menu-converter-label">Link Converter</span>
+                    <span class="gm-line"></span>
+                </a>
+                <a href="https://sarafinds.netlify.app/size-assistant.html" class="menu-link gm-item gm-reveal" style="--i:2">
+                    <span class="gm-num">03</span>
+                    <span class="gm-label" id="menu-size-label">Size Assistant</span>
+                    <span class="gm-line"></span>
+                </a>
+                <a href="https://sarafinds.netlify.app/how-to-buy.html" class="menu-link gm-item gm-reveal" style="--i:3">
+                    <span class="gm-num">04</span>
+                    <span class="gm-label" id="menu-howtobuy-label">How to Buy</span>
+                    <span class="gm-line"></span>
+                </a>
+                <a href="#" data-current="1" class="menu-link gm-item gm-dl gm-reveal is-current" aria-current="page" style="--i:4">
+                    <span class="gm-num">05</span>
+                    <span class="gm-label" id="menu-download-label">Download The App</span>
+                    <span class="gm-line"></span>
+                </a>
+            </nav>
+        </div>
+    </main>
+
+</div>
+<script>
+(function () {
+    var menu = document.getElementById('full-menu'); if (!menu) return;
+    var items = [].slice.call(menu.querySelectorAll('.gm-item'));
+    var closeBtn = document.getElementById('menu-close'), cur = -1;
+    items.forEach(function (a, i) { if (a.hasAttribute('data-current')) cur = i; });
+    function active(i) { menu.setAttribute('data-active', i); }
+    items.forEach(function (a, i) {
+        a.addEventListener('mouseenter', function () { active(i); });
+        a.addEventListener('focus', function () { active(i); });
+        a.addEventListener('click', function (e) { if (i === cur) { e.preventDefault(); if (closeBtn) closeBtn.click(); } });
+    });
+    menu.querySelector('.gm-nav').addEventListener('mouseleave', function () { active(cur); });
+    var raf = 0;
+    menu.addEventListener('mousemove', function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+            raf = 0;
+            menu.style.setProperty('--mx', e.clientX + 'px');
+            menu.style.setProperty('--my', e.clientY + 'px');
+        });
+    });
+    var focusables = items.concat([].slice.call(menu.querySelectorAll('.gm-install')));
+    document.addEventListener('keydown', function (e) {
+        if (!menu.classList.contains('visible')) return;
+        if (e.key === 'Escape') { if (closeBtn) closeBtn.click(); return; }
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        var n = focusables.length, k = focusables.indexOf(document.activeElement);
+        k = e.key === 'ArrowDown' ? (k + 1) % n : (k < 0 ? n - 1 : (k - 1 + n) % n);
+        focusables[k].focus({ preventScroll: true });
+    });
+    if (window.MutationObserver) {
+        new MutationObserver(function () {
+            if (!menu.classList.contains('visible')) return;
+            active(cur);
+            setTimeout(function () { if (menu.classList.contains('visible')) menu.focus({ preventScroll: true }); }, 60);
+        }).observe(menu, { attributes: true, attributeFilter: ['class'] });
+    }
+    active(cur);
+})();
+</script>
+
+<!-- ============================================================
+     MAIN CONTENT — PORTALE DOWNLOAD
+============================================================ -->
+<main class="fade-in-up w-full max-w-[1100px] mx-auto px-4 md:px-12 mt-2 md:mt-3 flex-1 flex flex-col items-center pb-4">
+
+    <h1 class="text-center text-[2.15rem] md:text-[2.8rem] lg:text-5xl font-black leading-[1.05] tracking-tight w-full mt-3 md:mt-2 mb-5 text-white">
+        Download the <span class="text-cyan-400 drop-shadow-[0_0_15px_rgba(217,130,11,0.4)]">App</span>
+    </h1>
+
+    <!-- STEP 1: scelta dispositivo -->
+    <div id="step-device" class="view-step active flex-col items-center w-full">
+        <div class="selector-grid">
+
+            <div class="device-card ios group" role="button" tabindex="0" onclick="switchStep('step-ios')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchStep('step-ios');}">
+                <i class="icon-3d icon-apple-3d fa-brands fa-apple"></i>
+                <h3 class="text-2xl md:text-3xl font-black mb-1.5 text-white tracking-tight">iOS / iPhone</h3>
+                <p class="device-subtitle">APPLE SYSTEM</p>
+                <button type="button" class="install-btn">INSTALL NOW <i class="fa-solid fa-chevron-right ml-2"></i></button>
+            </div>
+
+            <div class="device-card android group" role="button" tabindex="0" onclick="triggerDirectInstall()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerDirectInstall();}">
+                <i class="icon-3d icon-android-3d fa-brands fa-android"></i>
+                <h3 class="text-2xl md:text-3xl font-black mb-1.5 text-white tracking-tight">Android</h3>
+                <p class="device-subtitle">GOOGLE SYSTEM</p>
+                <button type="button" class="install-btn">INSTALL NOW <i class="fa-solid fa-chevron-right ml-2"></i></button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- STEP 2: guida iOS -->
+    <div id="step-ios" class="view-step flex-col w-full max-w-5xl mx-auto" style="padding:1rem 1.5rem;background:rgba(255,255,255,0.01);border-radius:40px;border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px);">
+        <button type="button" onclick="switchStep('step-device')" class="group text-slate-400 hover:text-cyan-400 transition-all text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-2 mb-4 self-start bg-transparent border-none cursor-pointer">
+            <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>Back
+        </button>
+
+        <div class="text-center mb-5">
+            <h3 class="text-2xl md:text-4xl font-black tracking-tighter text-white"><span class="text-cyan-400">iOS</span> Installation Guide</h3>
+            <p class="text-[11px] md:text-sm text-white/40 uppercase tracking-[0.15em] mt-1">Follow the steps below</p>
+        </div>
+
+        <div class="flex flex-col gap-3 w-full max-w-md mx-auto text-left p-6 rounded-[2rem] bg-white/[0.03] border border-white/5 shadow-inner">
+            <span class="block text-gray-200 text-sm sm:text-base font-medium"><i class="fa-solid fa-circle-dot text-cyan-500 text-[8px] mr-2 align-middle"></i>Click the 3 dots at the bottom right.</span>
+            <span class="block text-gray-200 text-sm sm:text-base font-medium"><i class="fa-solid fa-circle-dot text-cyan-500 text-[8px] mr-2 align-middle"></i>Click share.</span>
+            <span class="block text-gray-200 text-sm sm:text-base font-medium"><i class="fa-solid fa-circle-dot text-cyan-500 text-[8px] mr-2 align-middle"></i>Click the 3 dots again.</span>
+            <span class="block text-gray-200 text-sm sm:text-base font-medium"><i class="fa-solid fa-circle-dot text-cyan-500 text-[8px] mr-2 align-middle"></i>Click "Add to Home Screen".</span>
+            <span class="block text-gray-200 text-sm sm:text-base font-medium"><i class="fa-solid fa-circle-dot text-cyan-500 text-[8px] mr-2 align-middle"></i>Click Add.</span>
+            <span class="block text-gray-200 text-sm sm:text-base font-medium"><i class="fa-solid fa-circle-dot text-cyan-500 text-[8px] mr-2 align-middle"></i>Open and use the app.</span>
+            <div class="mt-2 pt-4 border-t border-white/5 text-center">
+                <span class="block text-cyan-400 font-black italic uppercase tracking-wider text-sm sm:text-base animate-pulse">Enjoy the best &amp; always updated spreadsheet!</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ============================================================
+     MODAL ISTRUZIONI ANDROID (IT / EN)
+============================================================ -->
+<div id="android-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Android Installation">
+    <div class="bg-[#18120c] border border-cyan-500/30 rounded-[2.5rem] p-6 md:p-8 max-w-md w-full relative shadow-2xl text-center fade-in-up max-h-[90vh] overflow-y-auto">
+        <button type="button" onclick="closeAndroidModal()" aria-label="Close" class="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer border-none">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+
+        <div class="w-14 h-14 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex items-center justify-center mx-auto mb-3 text-cyan-400 text-2xl shadow-[0_0_20px_rgba(240,180,41,0.2)]">
+            <i class="fa-brands fa-android"></i>
+        </div>
+        <h3 class="text-2xl font-black text-white mb-1 tracking-tight">Android Installation</h3>
+        <p class="text-[11px] text-cyan-400 font-bold uppercase tracking-[0.15em] mb-5">How to add to Home Screen / Come installare</p>
+
+        <div class="mb-5 text-left">
+            <div class="flex items-center gap-2 mb-2"><span class="text-sm">🇮🇹</span><span class="text-xs font-black text-cyan-400 uppercase tracking-[0.2em]">ITALIANO</span></div>
+            <div class="flex flex-col gap-2.5 bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                <div class="flex items-center gap-3 text-gray-200 font-medium text-xs sm:text-sm"><span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-bold shrink-0">1</span><span>Clicca sui 3 pallini (<i class="fa-solid fa-ellipsis-vertical text-cyan-400"></i>) del browser.</span></div>
+                <div class="flex items-center gap-3 text-gray-200 font-medium text-xs sm:text-sm"><span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-bold shrink-0">2</span><span>Premi <strong>"Aggiungi a schermata Home"</strong> o <strong>"Installa app"</strong>.</span></div>
+                <div class="flex items-center gap-3 text-gray-200 font-medium text-xs sm:text-sm"><span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-bold shrink-0">3</span><span>Conferma e apri l'app dalla tua schermata Home.</span></div>
+            </div>
+        </div>
+
+        <div class="mb-6 text-left">
+            <div class="flex items-center gap-2 mb-2"><span class="text-sm">🇬🇧</span><span class="text-xs font-black text-cyan-400 uppercase tracking-[0.2em]">ENGLISH</span></div>
+            <div class="flex flex-col gap-2.5 bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                <div class="flex items-center gap-3 text-gray-200 font-medium text-xs sm:text-sm"><span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-bold shrink-0">1</span><span>Click the 3 dots (<i class="fa-solid fa-ellipsis-vertical text-cyan-400"></i>) in Chrome.</span></div>
+                <div class="flex items-center gap-3 text-gray-200 font-medium text-xs sm:text-sm"><span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-bold shrink-0">2</span><span>Tap <strong>"Add to Home Screen"</strong> or <strong>"Install App"</strong>.</span></div>
+                <div class="flex items-center gap-3 text-gray-200 font-medium text-xs sm:text-sm"><span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-bold shrink-0">3</span><span>Confirm and open the app from your home screen.</span></div>
+            </div>
+        </div>
+
+        <button type="button" onclick="closeAndroidModal()" class="w-full py-3.5 bg-cyan-400 text-black font-extrabold uppercase rounded-xl hover:bg-cyan-300 transition-all shadow-[0_0_20px_rgba(240,180,41,0.3)] cursor-pointer border-none">Capito / Got it!</button>
+    </div>
+</div>
+
+<footer class="w-full bg-[#1f160e] py-3 mt-6 border-t border-gray-800/40">
+    <div class="max-w-[900px] mx-auto px-4 text-center">
+        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-[0.15em] opacity-80 mb-0">© 2026 SARA FINDS • ALL RIGHTS RESERVED</p>
+    </div>
+</footer>
+
+<!-- ============================================================
+     MOBILE BOTTOM NAVIGATION BAR
+============================================================ -->
+<nav id="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="https://sarafinds.netlify.app/" class="mob-nav-item mob-home" id="mob-home-btn" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+        <span id="mob-home-label">Home</span>
+    </a>
+    <button class="mob-nav-item mob-tools" id="mob-tools-btn" onclick="toggleToolsPopup(event)" aria-label="Tools">
+        <i class="fa-solid fa-wrench"></i>
+        <span id="mob-tools-label">Tools</span>
+    </button>
+    <button class="mob-nav-item mob-telegram" id="mob-telegram-btn" onclick="toggleTelegramPopup(event)" aria-label="Telegram">
+        <i class="fa-brands fa-telegram"></i>
+        <span>Telegram</span>
+    </button>
+    <a id="mob-install-discord-btn" href="#" class="mob-nav-item mob-download active" aria-label="Download App" aria-current="page">
+        <i id="mob-install-discord-icon" class="fa-solid fa-download"></i>
+        <span id="mob-install-discord-label">Install App</span>
+    </a>
+</nav>
+<script>
+/* Luce della barra in basso: UNA sola, scorre (solo transform) sulla scheda toccata / del popup aperto e torna alla pagina corrente alla chiusura */
+(function () {
+    var nav = document.getElementById('mobile-bottom-nav');
+    if (!nav || !nav.querySelectorAll) return;
+    var items = [].slice.call(nav.querySelectorAll('.mob-nav-item'));
+    if (!items.length) return;
+    var base = nav.querySelector('.mob-nav-item.active');
+    var pill = document.createElement('span');
+    pill.className = 'gf-nav-pill gf-nav-still'; pill.setAttribute('aria-hidden', 'true');
+    nav.insertBefore(pill, nav.firstChild); nav.classList.add('gf-js');
+    var cur = null, backT = 0, lastW = 0, lastSig = '';
+    function sig() { return items.map(function (i) { return i.classList.contains('tools-open') ? 1 : 0; }).join(''); }
+    function move(it, still) {
+        if (!it) { pill.style.opacity = '0'; cur = null; items.forEach(function (i) { i.classList.remove('lit'); }); return; }
+        if (it !== cur) items.forEach(function (i) { i.classList.toggle('lit', i === it); });
+        var w = it.offsetWidth; if (!w) return;                    /* barra nascosta (schermo grande) */
+        if (still) pill.classList.add('gf-nav-still');
+        if (w !== lastW) { pill.style.width = w + 'px'; lastW = w; }
+        pill.style.opacity = '1';
+        pill.style.transform = 'translate3d(' + it.offsetLeft + 'px,0,0)';
+        cur = it;
+        if (still) { void pill.offsetWidth; requestAnimationFrame(function () { pill.classList.remove('gf-nav-still'); }); }
+    }
+    function target() {
+        for (var i = 0; i < items.length; i++) if (items[i].classList.contains('tools-open')) return items[i];
+        return base;
+    }
+    function sync(still) { lastSig = sig(); move(target(), still); }
+    nav.addEventListener('click', function (e) {
+        var it = e.target.closest ? e.target.closest('.mob-nav-item') : null;
+        if (!it || !nav.contains(it)) return;
+        clearTimeout(backT);
+        if (it.classList.contains('mob-home')) ['closeToolsPopup', 'closeTelegramPopup', 'closeChatPopup'].forEach(function (fn) {
+            try { if (typeof window[fn] === 'function') window[fn](); } catch (err) {}
+        });
+        if (it.classList.contains('mob-home') && it.classList.contains('active')) {
+            /* sei gia' in Home: niente ricarica della pagina, si torna solo in cima */
+            e.preventDefault();
+            var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            try { window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+        }
+        move(it);
+        /* dopo i gestori del click lo stato vero (popup aperto o no) decide dove deve stare la luce */
+        backT = setTimeout(function () { sync(); }, it.tagName === 'A' && it !== base ? 900 : 60);
+    });
+    if (window.MutationObserver) {
+        var mo = new MutationObserver(function () { if (sig() !== lastSig) { clearTimeout(backT); sync(); } });
+        items.forEach(function (i) { mo.observe(i, { attributes: true, attributeFilter: ['class'] }); });
+    }
+    function relayout() { lastW = 0; sync(true); }
+    if (window.ResizeObserver) new ResizeObserver(relayout).observe(nav); else window.addEventListener('resize', relayout);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) sync(true); });
+    sync(true);
+})();
+</script>
+
+
+<!-- ============================================================
+     TOOLS POPUP
+============================================================ -->
+<div id="tools-popup-overlay" onclick="closeToolsPopup()"></div>
+<div id="tools-popup" role="dialog" aria-label="Tools menu">
+    <div class="tools-popup-title">
+        <i class="fa-solid fa-wrench" style="color:#f0b429;font-size:10px;"></i>
+        <span>Tools</span>
+    </div>
+    <a href="https://sarafinds.netlify.app/link-converter.html" class="tools-popup-item" onclick="closeToolsPopup()">
+        <div class="tools-popup-item-icon"><i class="fa-solid fa-link"></i></div>
+        <div class="tools-popup-item-text">
+            <span class="tools-popup-item-label">Link Converter</span>
+            <span class="tools-popup-item-sub">Convert any product link to any agent</span>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:rgba(255,255,255,0.2);font-size:10px;margin-left:auto;flex-shrink:0;"></i>
+    </a>
+    <a href="https://sarafinds.netlify.app/size-assistant.html" class="tools-popup-item" onclick="closeToolsPopup()">
+        <div class="tools-popup-item-icon"><i class="fa-solid fa-ruler"></i></div>
+        <div class="tools-popup-item-text">
+            <span class="tools-popup-item-label">Size Assistant</span>
+            <span class="tools-popup-item-sub">Find your perfect size easily</span>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:rgba(255,255,255,0.2);font-size:10px;margin-left:auto;flex-shrink:0;"></i>
+    </a>
+    <a href="https://sarafinds.netlify.app/how-to-buy.html" class="tools-popup-item" onclick="closeToolsPopup()">
+        <div class="tools-popup-item-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <div class="tools-popup-item-text">
+            <span class="tools-popup-item-label">How to Buy</span>
+            <span class="tools-popup-item-sub">Step-by-step buying guide</span>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:rgba(255,255,255,0.2);font-size:10px;margin-left:auto;flex-shrink:0;"></i>
+    </a>
+</div>
+
+<!-- ============================================================
+     TELEGRAM POPUP
+============================================================ -->
+<div id="telegram-popup-overlay" onclick="closeTelegramPopup()"></div>
+<div id="telegram-popup" role="dialog" aria-label="Telegram menu">
+    <div class="tools-popup-title" style="padding-left:14px;">
+        <i class="fa-brands fa-telegram" style="color:#f0b429;font-size:12px;"></i>
+        <span>Telegram</span>
+    </div>
+    <a href="https://t.me/globalfind" target="_blank" rel="noopener noreferrer" class="tools-popup-item" onclick="closeTelegramPopup()">
+        <div class="tools-popup-item-icon" style="background:rgba(217,130,11,0.15);">
+            <i class="fa-solid fa-users" style="color:#f0b429;"></i>
+        </div>
+        <div class="tools-popup-item-text">
+            <span class="tools-popup-item-label">Best Finds</span>
+            <span class="tools-popup-item-sub">Join the community group</span>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:rgba(255,255,255,0.2);font-size:10px;margin-left:auto;flex-shrink:0;"></i>
+    </a>
+    <a href="https://t.me/matteee21" target="_blank" rel="noopener noreferrer" class="tools-popup-item" onclick="closeTelegramPopup()">
+        <div class="tools-popup-item-icon" style="background:rgba(217,130,11,0.10);">
+            <i class="fa-solid fa-headset" style="color:#f0b429;"></i>
+        </div>
+        <div class="tools-popup-item-text">
+            <span class="tools-popup-item-label">Ask for Finds</span>
+            <span class="tools-popup-item-sub">Support &amp; product requests</span>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color:rgba(255,255,255,0.2);font-size:10px;margin-left:auto;flex-shrink:0;"></i>
+    </a>
+</div>
+
+
+<script>
+/* ================================================================
+   MENU OPEN / CLOSE
+================================================================ */
+var fullMenu = document.getElementById('full-menu');
+var menuClose = document.getElementById('menu-close');
+var menuOpenDesktop = document.getElementById('menu-open-desktop');
+function openMenu() {
+    fullMenu.classList.remove('invisible', 'opacity-0');
+    fullMenu.classList.add('visible', 'opacity-100');
+    document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+    fullMenu.classList.add('invisible', 'opacity-0');
+    fullMenu.classList.remove('visible', 'opacity-100');
+    document.body.style.overflow = '';
+}
+if (menuOpenDesktop) menuOpenDesktop.addEventListener('click', openMenu);
+if (menuClose) menuClose.addEventListener('click', closeMenu);
+
+/* ================================================================
+   TOOLS POPUP (barra in basso, mobile)
+================================================================ */
+var _toolsOpen = false, _telegramOpen = false;
+function toggleToolsPopup(e) { if (e) e.stopPropagation(); _toolsOpen ? closeToolsPopup() : openToolsPopup(); }
+function openToolsPopup() {
+    if (_telegramOpen) closeTelegramPopup();
+    var popup = document.getElementById('tools-popup'), overlay = document.getElementById('tools-popup-overlay'), btn = document.getElementById('mob-tools-btn');
+    if (!popup) return;
+    popup.classList.add('open'); if (overlay) overlay.classList.add('open'); if (btn) btn.classList.add('tools-open');
+    _toolsOpen = true;
+}
+function closeToolsPopup() {
+    var popup = document.getElementById('tools-popup'), overlay = document.getElementById('tools-popup-overlay'), btn = document.getElementById('mob-tools-btn');
+    if (!popup) return;
+    popup.classList.remove('open'); if (overlay) overlay.classList.remove('open'); if (btn) btn.classList.remove('tools-open');
+    _toolsOpen = false;
+}
+
+/* ================================================================
+   TELEGRAM POPUP
+================================================================ */
+function toggleTelegramPopup(e) { if (e) e.stopPropagation(); _telegramOpen ? closeTelegramPopup() : openTelegramPopup(); }
+function openTelegramPopup() {
+    if (_toolsOpen) closeToolsPopup();
+    var popup = document.getElementById('telegram-popup'), overlay = document.getElementById('telegram-popup-overlay'), btn = document.getElementById('mob-telegram-btn');
+    if (!popup) return;
+    popup.classList.add('open'); if (overlay) overlay.classList.add('open'); if (btn) btn.classList.add('tools-open');
+    _telegramOpen = true;
+}
+function closeTelegramPopup() {
+    var popup = document.getElementById('telegram-popup'), overlay = document.getElementById('telegram-popup-overlay'), btn = document.getElementById('mob-telegram-btn');
+    if (!popup) return;
+    popup.classList.remove('open'); if (overlay) overlay.classList.remove('open'); if (btn) btn.classList.remove('tools-open');
+    _telegramOpen = false;
+}
+
+/* ================================================================
+   DOWNLOAD: scelta dispositivo, guida iOS, installazione Android
+================================================================ */
+function switchStep(stepId) {
+    var steps = document.querySelectorAll('.view-step');
+    steps.forEach(function (step) {
+        step.style.opacity = '0';
+        setTimeout(function () { step.classList.remove('active'); }, 300);
+    });
+    setTimeout(function () {
+        var activeStep = document.getElementById(stepId);
+        if (activeStep) {
+            activeStep.style.opacity = '';
+            activeStep.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }, 350);
+}
+
+window.deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.deferredPrompt = e;
+});
+async function triggerDirectInstall() {
+    if (window.deferredPrompt) {
+        window.deferredPrompt.prompt();
+        var choice = await window.deferredPrompt.userChoice;
+        if (choice.outcome !== 'accepted') openAndroidModal();
+        window.deferredPrompt = null;
+    } else {
+        openAndroidModal();
+    }
+}
+function openAndroidModal() {
+    var modal = document.getElementById('android-modal');
+    if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+}
+function closeAndroidModal() {
+    var modal = document.getElementById('android-modal');
+    if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+}
+
+/* barra in basso: "Install App" resta sulla pagina e riporta in cima */
+(function () {
+    var b = document.getElementById('mob-install-discord-btn');
+    if (b) b.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.querySelectorAll('.gm-dl').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+})();
+
+/* ================================================================
+   ESC KEY
+================================================================ */
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    closeMenu(); closeToolsPopup(); closeTelegramPopup(); closeAndroidModal();
+});
+
+/* ================================================================
+   SERVICE WORKER
+================================================================ */
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function (err) { console.log('Service Worker registration failed:', err); });
+    });
+}
+</script>
+</body>
+</html>
